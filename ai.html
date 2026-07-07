@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Station - 闆嗘垚鎵€鏈堿I澶фā鍨?/title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2366c0f4'/%3E%3Cstop offset='100%25' stop-color='%231a9fff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='18' cy='18' r='16' fill='url(%23g)'/%3E%3Ccircle cx='18' cy='10' r='3' fill='%23fff'/%3E%3Ccircle cx='10' cy='18' r='2.5' fill='%23fff'/%3E%3Ccircle cx='26' cy='18' r='2.5' fill='%23fff'/%3E%3Ccircle cx='13' cy='26' r='2.5' fill='%23fff'/%3E%3Ccircle cx='23' cy='26' r='2.5' fill='%23fff'/%3E%3Cline x1='16' y1='11.5' x2='11.5' y2='16' stroke='%23fff' stroke-width='1'/%3E%3Cline x1='20' y1='11.5' x2='24.5' y2='16' stroke='%23fff' stroke-width='1'/%3E%3Cline x1='11.5' y1='19.5' x2='14.5' y2='24' stroke='%23fff' stroke-width='1'/%3E%3Cline x1='24.5' y1='19.5' x2='21.5' y2='24' stroke='%23fff' stroke-width='1'/%3E%3Cline x1='16.5' y1='25' x2='19.5' y2='25' stroke='%23fff' stroke-width='1'/%3E%3C/svg%3E" />
+
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline';
+        style-src 'self' 'unsafe-inline';
+        img-src 'self' data: https:;
+        font-src 'self' data:;
+        connect-src 'self';
+        frame-src 'none';
+        object-src 'none';
+        base-uri 'self';
+        form-action 'self';
+    ">
+
+    <style id="anti-frame-style">
+        html{display:none!important}
+    </style>
+    <script>
+        if(self===top){document.getElementById('anti-frame-style').remove()}else{top.location=self.location}
+    </script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-dark: #171a21;
+            --bg-card: #1b2838;
+            --bg-nav: #171a21;
+            --bg-hover: #2a3f5a;
+            --blue: #66c0f4;
+            --blue-hover: #1a9fff;
+            --text-primary: #c7d5e0;
+            --text-secondary: #8f98a0;
+            --text-highlight: #ffffff;
+            --tag-bg: #2a475e;
+            --btn-border: rgba(102,192,244,0.4);
+            --card-glow: rgba(102,192,244,0.08);
+            --divider: rgba(255,255,255,0.05);
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        /* ===== 椤堕儴瀵艰埅 ===== */
+        .navbar {
+            background: var(--bg-nav);
+            height: 56px;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            gap: 0;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: 32px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .nav-logo {
+            width: 36px; height: 36px;
+            flex-shrink: 0;
+        }
+
+        .nav-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-highlight);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            gap: 4px;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 2px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-highlight);
+            background: rgba(255,255,255,0.03);
+        }
+
+        .nav-link.active {
+            color: var(--blue);
+        }
+
+        .nav-spacer {
+            flex: 1;
+        }
+
+        .search-box {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .search-input {
+            background: #2a3f5a;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 3px;
+            color: var(--text-primary);
+            padding: 8px 36px 8px 12px;
+            font-size: 13px;
+            width: 220px;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 2px rgba(102,192,244,0.15);
+            width: 280px;
+        }
+
+        .search-input::placeholder {
+            color: #4f6b84;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4f6b84;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 4px 8px;
+            margin-left: auto;
+        }
+
+        /* ===== Hero Banner ===== */
+        .hero {
+            background: linear-gradient(135deg, #1b2838 0%, #162235 50%, #1a2a40 100%);
+            padding: 48px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--divider);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(ellipse at 50% 0%, rgba(102,192,244,0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-logo {
+            width: 80px; height: 80px;
+            margin: 0 auto 20px;
+            display: block;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-highlight);
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .hero .subtitle {
+            font-size: 15px;
+            color: var(--text-secondary);
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== 鍒嗙被鏍?===== */
+        .category-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 24px;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--divider);
+            flex-wrap: wrap;
+            position: sticky;
+            top: 56px;
+            z-index: 99;
+        }
+
+        .category-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-secondary);
+            padding: 6px 16px;
+            border-radius: 3px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .category-btn:hover {
+            color: var(--text-highlight);
+            border-color: rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.03);
+        }
+
+        .category-btn.active {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #171a21;
+            font-weight: 600;
+        }
+
+        .result-count {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* ===== 妯″瀷鍗＄墖缃戞牸 ===== */
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .model-card {
+            background: var(--bg-card);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: default;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255,255,255,0.04);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .model-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 0 0 1px var(--btn-border);
+            background: #1e2f44;
+        }
+
+        .card-img-area {
+            height: 140px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #162235 0%, #1b2838 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-img-area::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 50%, rgba(102,192,244,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .card-icon {
+            width: 64px; height: 64px;
+            position: relative;
+            z-index: 1;
+            opacity: 0.9;
+        }
+
+        .card-body {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-name {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-highlight);
+            margin-bottom: 6px;
+        }
+
+        .card-provider {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: #8f98a0;
+            line-height: 1.5;
+            flex: 1;
+            margin-bottom: 12px;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .card-tag {
+            font-size: 11px;
+            background: var(--tag-bg);
+            color: var(--blue);
+            padding: 3px 10px;
+            border-radius: 2px;
+            white-space: nowrap;
+        }
+
+        .card-tag.free {
+            background: rgba(76,175,80,0.2);
+            color: #81c784;
+        }
+
+        .card-footer {
+            padding: 0 16px 16px;
+        }
+
+        .btn-open {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: linear-gradient(135deg, #1a9fff 0%, #0d7ed6 100%);
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 0;
+            border-radius: 3px;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-open:hover {
+            background: linear-gradient(135deg, #66c0f4 0%, #1a9fff 100%);
+            box-shadow: 0 0 16px rgba(26,159,255,0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn-open::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+            transform: translateX(-100%);
+            transition: transform 0.3s;
+        }
+
+        .btn-open:hover::after {
+            transform: translateX(100%);
+        }
+
+        /* ===== 鏃犵粨鏋?===== */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .no-results .icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            opacity: 0.3;
+        }
+
+        /* ===== 椤佃剼 ===== */
+        .footer {
+            background: var(--bg-nav);
+            border-top: 1px solid var(--divider);
+            padding: 20px 24px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 32px;
+        }
+
+        .footer a {
+            color: var(--blue);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== 绉诲姩绔彍鍗?===== */
+        .mobile-menu {
+            display: none;
+            background: var(--bg-nav);
+            border-bottom: 1px solid var(--divider);
+            padding: 8px 24px;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu .nav-link {
+            display: block;
+            padding: 10px 0;
+        }
+
+        /* ===== 鍝嶅簲寮?===== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .search-box { margin-left: 0; }
+            .search-input { width: 160px; }
+            .search-input:focus { width: 200px; }
+            .hero { padding: 32px 16px; }
+            .hero h1 { font-size: 24px; }
+            .models-grid {
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+                gap: 14px;
+                padding: 16px;
+            }
+            .category-bar { padding: 12px 16px; gap: 6px; }
+            .category-btn { font-size: 12px; padding: 5px 12px; }
+        }
+
+        @media (max-width: 480px) {
+            .navbar { padding: 0 12px; }
+            .nav-brand { margin-right: 0; }
+            .nav-title { font-size: 16px; }
+            .search-input { width: 120px; }
+            .search-input:focus { width: 150px; }
+            .models-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 12px;
+            }
+            .hero h1 { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== 瀵艰埅鏍?===== -->
+<nav class="navbar">
+    <a href="#" class="nav-brand" title="AI Station">
+        <!-- Logo鍊欓€?: 鍏竟褰㈣妭鐐圭綉缁?-->
+        <svg class="nav-logo" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="lg-main" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#66c0f4"/>
+                    <stop offset="100%" stop-color="#1a9fff"/>
+                </linearGradient>
+            </defs>
+            <polygon points="18,2 32,9 32,24 18,31 4,24 4,9" fill="none" stroke="url(#lg-main)" stroke-width="1.8" opacity="0.4"/>
+            <circle cx="18" cy="17" r="4.5" fill="url(#lg-main)"/>
+            <circle cx="18" cy="4.5" r="2.2" fill="#66c0f4"/>
+            <circle cx="6" cy="12" r="2.2" fill="#66c0f4"/>
+            <circle cx="6" cy="23" r="2.2" fill="#66c0f4"/>
+            <circle cx="18" cy="30.5" r="2.2" fill="#66c0f4"/>
+            <circle cx="30" cy="23" r="2.2" fill="#66c0f4"/>
+            <circle cx="30" cy="12" r="2.2" fill="#66c0f4"/>
+            <line x1="18" y1="6.7" x2="18" y2="12.5" stroke="#66c0f4" stroke-width="0.8" opacity="0.5"/>
+            <line x1="8" y1="13.5" x2="13.5" y2="15.7" stroke="#66c0f4" stroke-width="0.8" opacity="0.5"/>
+            <line x1="8" y1="21.5" x2="13.5" y2="18.3" stroke="#66c0f4" stroke-width="0.8" opacity="0.5"/>
+            <line x1="28" y1="21.5" x2="22.5" y2="18.3" stroke="#66c0f4" stroke-width="0.8" opacity="0.5"/>
+            <line x1="28" y1="13.5" x2="22.5" y2="15.7" stroke="#66c0f4" stroke-width="0.8" opacity="0.5"/>
+            <line x1="18" y1="28.3" x2="18" y2="21.5" stroke="#66c0f4" stroke-width="0.8" opacity="0.5"/>
+        </svg>
+        <span class="nav-title">AI Station</span>
+    </a>
+    <div class="nav-links">
+        <a href="#" class="nav-link active" data-filter="all">鍏ㄩ儴妯″瀷</a>
+        <a href="#" class="nav-link" data-filter="domestic">鍥戒骇妯″瀷</a>
+        <a href="#" class="nav-link" data-filter="overseas">娴峰妯″瀷</a>
+    </div>
+    <div class="nav-spacer"></div>
+    <div class="search-box">
+        <input type="text" class="search-input" id="searchInput" placeholder="鎼滅储妯″瀷...">
+        <span class="search-icon">&#x1F50D;</span>
+    </div>
+    <button class="hamburger" id="hamburgerBtn">&#9776;</button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#" class="nav-link active" data-filter="all">鍏ㄩ儴妯″瀷</a>
+    <a href="#" class="nav-link" data-filter="domestic">鍥戒骇妯″瀷</a>
+    <a href="#" class="nav-link" data-filter="overseas">娴峰妯″瀷</a>
+</div>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+    <!-- Logo鍊欓€?: 浜掕仈鑺傜偣Hub鍥炬(褰撳墠浣跨敤) -->
+    <!--
+    Logo鍊欓€?: 鍚屽績鍦?杈愬皠绾縃ub
+    <svg class="hero-logo" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <radialGradient id="lg3" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#66c0f4"/>
+                <stop offset="100%" stop-color="#1a9fff"/>
+            </radialGradient>
+        </defs>
+        <circle cx="40" cy="40" r="36" fill="none" stroke="url(#lg3)" stroke-width="0.6" opacity="0.25"/>
+        <circle cx="40" cy="40" r="24" fill="none" stroke="url(#lg3)" stroke-width="0.8" opacity="0.4"/>
+        <circle cx="40" cy="40" r="12" fill="none" stroke="url(#lg3)" stroke-width="1" opacity="0.6"/>
+        <circle cx="40" cy="40" r="5.5" fill="url(#lg3)"/>
+        <line x1="40" y1="4" x2="40" y2="24" stroke="#66c0f4" stroke-width="1" opacity="0.5"/>
+        <line x1="40" y1="56" x2="40" y2="76" stroke="#66c0f4" stroke-width="1" opacity="0.5"/>
+        <line x1="4" y1="40" x2="24" y2="40" stroke="#66c0f4" stroke-width="1" opacity="0.5"/>
+        <line x1="56" y1="40" x2="76" y2="40" stroke="#66c0f4" stroke-width="1" opacity="0.5"/>
+        <circle cx="40" cy="6" r="2.5" fill="#66c0f4"/>
+        <circle cx="40" cy="74" r="2.5" fill="#66c0f4"/>
+        <circle cx="6" cy="40" r="2.5" fill="#66c0f4"/>
+        <circle cx="74" cy="40" r="2.5" fill="#66c0f4"/>
+    </svg>
+    -->
+    <svg class="hero-logo" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="lg-hero" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#66c0f4"/>
+                <stop offset="100%" stop-color="#1a9fff"/>
+            </linearGradient>
+        </defs>
+        <polygon points="40,6 68,22 68,54 40,70 12,54 12,22" fill="none" stroke="url(#lg-hero)" stroke-width="1.8" opacity="0.4"/>
+        <circle cx="40" cy="38" r="8" fill="url(#lg-hero)"/>
+        <circle cx="40" cy="12" r="3.5" fill="#66c0f4"/>
+        <circle cx="16" cy="28" r="3.5" fill="#66c0f4"/>
+        <circle cx="16" cy="48" r="3.5" fill="#66c0f4"/>
+        <circle cx="40" cy="64" r="3.5" fill="#66c0f4"/>
+        <circle cx="64" cy="48" r="3.5" fill="#66c0f4"/>
+        <circle cx="64" cy="28" r="3.5" fill="#66c0f4"/>
+        <line x1="40" y1="15.5" x2="40" y2="30" stroke="#66c0f4" stroke-width="1.2" opacity="0.5"/>
+        <line x1="19" y1="30" x2="32" y2="35.5" stroke="#66c0f4" stroke-width="1.2" opacity="0.5"/>
+        <line x1="19" y1="46" x2="32" y2="40.5" stroke="#66c0f4" stroke-width="1.2" opacity="0.5"/>
+        <line x1="61" y1="46" x2="48" y2="40.5" stroke="#66c0f4" stroke-width="1.2" opacity="0.5"/>
+        <line x1="61" y1="30" x2="48" y2="35.5" stroke="#66c0f4" stroke-width="1.2" opacity="0.5"/>
+        <line x1="40" y1="60.5" x2="40" y2="46" stroke="#66c0f4" stroke-width="1.2" opacity="0.5"/>
+    </svg>
+    <h1>AI Station</h1>
+    <p class="subtitle">闆嗘垚鎵€鏈夊彲鐩存帴浣跨敤鐨?AI 澶фā鍨嬶紝涓€绔欏紡璁块棶锛屽嵆鍒讳娇鐢?/p>
+</section>
+
+<!-- ===== 鍒嗙被绛涢€?===== -->
+<div class="category-bar">
+    <button class="category-btn active" data-cat="all">鍏ㄩ儴</button>
+    <button class="category-btn" data-cat="domestic">鍥戒骇妯″瀷</button>
+    <button class="category-btn" data-cat="overseas">娴峰妯″瀷</button>
+    <button class="category-btn" data-cat="chat">瀵硅瘽鑱婂ぉ</button>
+    <button class="category-btn" data-cat="search">AI鎼滅储</button>
+    <button class="category-btn" data-cat="coding">缂栫▼杈呭姪</button>
+    <span class="result-count" id="resultCount">鍏?12 娆炬ā鍨?/span>
+</div>
+
+<!-- ===== 妯″瀷鍗＄墖缃戞牸 ===== -->
+<div class="models-grid" id="modelsGrid">
+
+    <!-- DeepSeek -->
+    <div class="model-card" data-categories="domestic,chat,coding" data-name="deepseek 娣卞害姹傜储">
+        <div class="card-img-area">
+            <svg class="card-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="ds" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs>
+                <circle cx="32" cy="32" r="28" fill="url(#ds)" opacity="0.15"/>
+                <path d="M20 28 L28 20 L36 28 L44 20 L44 40 L36 32 L28 40 L20 32 Z" fill="url(#ds)"/>
+            </svg>
+        </div>
+        <div class="card-body">
+            <div class="card-name">DeepSeek</div>
+            <div class="card-provider">娣卞害姹傜储</div>
+            <div class="card-desc">DeepSeek-V3 / R1 绯诲垪妯″瀷锛屾帹鐞嗚兘鍔涘崜瓒婏紝缂栫▼涓庢暟瀛﹁〃鐜板嚭鑹诧紝鎬т环姣旀瀬楂樸€?/div>
+            <div class="card-tags">
+                <span class="card-tag free">鍏嶈垂</span>
+                <span class="card-tag">瀵硅瘽</span>
+                <span class="card-tag">缂栫▼</span>
+                <span class="card-tag">鍥戒骇</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://chat.deepseek.com" target="_blank" rel="noopener" class="btn-open">鎵撳紑浣跨敤</a>
+        </div>
+    </div>
+
+    <!-- 閫氫箟鍗冮棶 -->
+    <div class="model-card" data-categories="domestic,chat,coding" data-name="閫氫箟鍗冮棶 闃块噷">
+        <div class="card-img-area">
+            <svg class="card-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="ty" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff6a00"/><stop offset="100%" stop-color="#ee0979"/></linearGradient></defs>
+                <circle cx="32" cy="32" r="28" fill="url(#ty)" opacity="0.15"/>
+                <path d="M20 26 Q32 16 44 26 Q48 34 44 40 Q32 48 20 40 Q16 34 20 26Z" fill="url(#ty)"/>
+            </svg>
+        </div>
+        <div class="card-body">
+            <div class="card-name">閫氫箟鍗冮棶</div>
+            <div class="card-provider">闃块噷宸村反</div>
+            <div class="card-desc">闃块噷浜戝嚭鍝侊紝Qwen 绯诲垪寮€婧愭ā鍨嬶紝涓枃鐞嗚В鍔涘己锛屾敮鎸佸妯℃€佸璇濄€?/div>
+            <div class="card-tags">
+                <span class="card-tag free">鍏嶈垂</span>
+                <span class="card-tag">瀵硅瘽</span>
+                <span class="card-tag">鍥戒骇</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://tongyi.aliyun.com" target="_blank" rel="noopener" class="btn-open">鎵撳紑浣跨敤</a>
+        </div>
+    </div>
+
+    <!-- 鏂囧績涓€瑷€ -->
+    <div class="model-card" data-categories="domestic,chat" data-name="鏂囧績涓€瑷€ 鐧惧害">
+        <div class="card-img-area">
+            <svg class="card-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="wy" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4285f4"/><stop offset="100%" stop-color="#34a853"/></linearGradient></defs>
+                <circle cx="32" cy="32" r="28" fill="url(#wy)" opacity="0.15"/>
+                <circle cx="32" cy="28" r="12" fill="none" stroke="url(#wy)" stroke-width="3"/>
+                <circle cx="32" cy="28" r="4" fill="url(#wy)"/>
+            </svg>
+        </div>
+        <div class="card-body">
+            <div class="card-name">鏂囧績涓€瑷€</div>
+            <div class="card-provider">鐧惧害</div>
+            <div class="card-desc">鐧惧害鐭ヨ瘑澧炲己澶ц瑷€妯″瀷锛孍RNIE 绯诲垪锛屼腑鏂囩煡璇嗚鐩栧箍锛屾敮鎸佸妯℃€併€?/div>
+            <div class="card-tags">
+                <span class="card-tag free">鍏嶈垂</span>
+                <span class="card-tag">瀵硅瘽</span>
+                <span class="card-tag">鍥戒骇</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://yiyan.baidu.com" target="_blank" rel="noopener" class="btn-open">鎵撳紑浣跨敤</a>
+        </div>
+    </div>
+
+    <!-- Kimi -->
+    <div class="model-card" data-categories="domestic,chat,search" data-name="kimi 鏈堜箣鏆楅潰">
+        <div class="card-img-area">
+            <svg class="card-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="km" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
+                <circle cx="32" cy="32" r="28" fill="url(#km)" opacity="0.15"/>
+                <text x="32" y="38" text-anchor="middle" font-size="28" font-weight="bold" fill="url(#km)" font-family="serif">K</text>
+            </svg>
+        </div>
+        <div class="card-body">
+            <div class="card-name">Kimi</div>
+            <div class="card-provider">鏈堜箣鏆楅潰</div>
+            <div class="card-desc">瓒呴暱涓婁笅鏂囧鐞嗚兘鍔涳紝鏀寔200涓囧瓧锛屾搮闀块暱鏂囨。鍒嗘瀽銆佽仈缃戞悳绱€?/div>
+            <div class="card-tags">
+                <span class="card-tag free">鍏嶈垂</span>
+                <span class="card-tag">瀵硅瘽</span>
+                <span class="card-tag">鎼滅储</span>
+                <span class="card-tag">鍥戒骇</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://kimi.moonshot.cn" target="_blank" rel="noopener" class="btn-open">鎵撳紑浣跨敤</a>
+        </div>
+    </div>
+
+    <!-- 璞嗗寘 -->
+    <div class="model-card" data-categories="domestic,chat" data-name="璞嗗寘 瀛楄妭璺冲姩">
+        <div class="card-img-area">
+            <svg class="card-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="db" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00c9a7"/><stop offset="100%" stop-color="#00b4d8"/></linearGradient></defs>
+                <circle cx="32" cy="32" r="28" fill="url(#db)" opacity="0.15"/>
+                <ellipse cx="26" cy="26" rx="10" ry="8" fill="url(#db)"/>
+                <ellipse cx="38" cy="38" rx="10" ry="8" fill="url(#db)" opacity="0.7"/>
+            </svg>
+        </div>
+        <div class="card-body">
+            <div class="card-name">璞嗗寘</div>
+            <div class="card-provider">瀛楄妭璺冲姩</div>
+            <div class="card-desc">瀛楄妭璺冲姩鏃椾笅AI鍔╂墜锛屽妯℃€佽兘鍔涗紭绉€锛屼笌鎶栭煶鐢熸€佹繁搴︽暣鍚堛€?/div>
+            <div class="card-tags">
+                <span class="card-tag free">鍏嶈垂</span>
+                <span class="card-tag">瀵硅瘽</span>
+                <span class="card-tag">鍥戒骇</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://www.doubao.com" target="_blank" rel="noopener" class="btn-open">鎵撳紑浣跨敤</a>
+        </div>
+    </div>
+
+    <!-- 鏅鸿氨娓呰█ -->
+    <div class="model-card" data-categories="domestic,chat,coding" data-name="鏅鸿氨娓呰█ chatglm">
+        <div class="card-img-area">
+            <svg class="card-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="zp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+                <circle cx="32" cy="32" r="28" fill="url(#zp)" opacity="0.15"/>
+                <polygon points="32,12 20,28 32,44 44,28" fill="url(#zp)"/>
+            </svg>
+        </div>
+        <div class="card-body">
+            <div class="card-name">鏅鸿氨娓呰█</div>
+            <div class="card-provider">鏅鸿氨AI</div>
+            <div class="card-desc">GLM 绯诲垪妯″瀷锛屾竻鍗庣郴鍥㈤槦鎵撻€狅紝涓枃鐞嗚В鍔涘己锛屾敮鎸佷唬鐮佷笌澶氭ā鎬併€?/div>
+            <div class="card-tags">
+                <span class="card-tag free">鍏嶈垂</span>
+                <span class="card-tag">瀵硅瘽</span>
+                <span class="card-tag">缂栫▼</span>
+                <span class="card-tag">鍥戒骇</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://chatglm.cn" target="_blank" rel="noopener" class="btn-open">鎵撳紑浣跨敤</a>
+        </div>
+    </div>
+
+    <!-- ChatGPT -->
+    <div class="model-card" data-categories="overseas,chat,coding" data-name="chatgpt openai">
+        <div class="card-img-area">
+            <svg class="card-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#74aa9c"/><stop offset="100%" stop-color="#10a37f"/></linearGradient></defs>
+                <circle cx="32" cy="32" r="28" fill="url(#cg)" opacity="0.15"/>
+                <path d="M20 22 L24 18 L40 18 L44 22 L44 42 L40 46 L24 46 L20 42 Z" fill="url(#cg)"/>
+                <circle cx="32" cy="32" r="5" fill="#171a21"/>
+            </svg>
+        </div>
+        <div class="card-body">
+            <div class="card-name">ChatGPT</div>
+            <div class="card-provider">OpenAI</div>
+            <div class="card-desc">GPT 绯诲垪妯″瀷寮€鍒涜€咃紝澶氭ā鎬佺悊瑙ｅ己锛屾彃浠剁敓鎬佷赴瀵岋紝鍏嶈垂鐗堝彲鐢ㄣ€?/div>
+            <div class="card-tags">
+                <span class="card-tag free">鍏嶈垂鐗?/span>
+                <span class="card-tag">瀵硅瘽</span>
+                <span class="card-tag">缂栫▼</span>
+                <span class="card-tag">娴峰</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://chat.openai.com" target="_blank" rel="noopener" class="btn-open">鎵撳紑浣跨敤</a>
+        </div>
+    </div>
+
+    <!-- Claude -->
+    <div class="model-card" data-categories="overseas,chat,coding" data-name="claude anthropic">
+        <div class="card-img-area">
+            <svg class="card-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="cl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs>
+                <circle cx="32" cy="32" r="28" fill="url(#cl)" opacity="0.15"/>
+                <path d="M32 16 L20 44 L44 44 Z" fill="url(#cl)"/>
+            </svg>
+        </div>
+        <div class="card-body">
+            <div class="card-name">Claude</div>
+            <div class="card-provider">Anthropic</div>
+            <div class="card-desc">浠ュ畨鍏ㄦ€у拰闀夸笂涓嬫枃钁楃О锛屽啓浣滀笌缂栫▼鑳藉姏鍑鸿壊锛屽厤璐圭増鍙敤銆?/div>
+            <div class="card-tags">
+                <span class="card-tag free">鍏嶈垂鐗?/span>
+                <span class="card-tag">瀵硅瘽</span>
+                <span class="card-tag">缂栫▼</span>
+                <span class="card-tag">娴峰</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://claude.ai" target="_blank" rel="noopener" class="btn-open">鎵撳紑浣跨敤</a>
+        </div>
+    </div>
+
+    <!-- Gemini -->
+    <div class="model-card" data-categories="overseas,chat,search" data-name="gemini google">
+        <div class="card-img-area">
+            <svg class="card-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4285f4"/><stop offset="33%" stop-color="#ea4335"/><stop offset="66%" stop-color="#fbbc04"/><stop offset="100%" stop-color="#34a853"/></linearGradient></defs>
+                <circle cx="32" cy="32" r="28" fill="url(#gm)" opacity="0.15"/>
+                <polygon points="32,32 56,20 56,44" fill="url(#gm)" opacity="0.8"/>
+                <polygon points="32,32 8,20 8,44" fill="url(#gm)" opacity="0.6"/>
+            </svg>
+        </div>
+        <div class="card-body">
+            <div class="card-name">Gemini</div>
+            <div class="card-provider">Google</div>
+            <div class="card-desc">Google 澶氭ā鎬佸ぇ妯″瀷锛屾繁搴︽暣鍚堟悳绱笌 Google 鐢熸€侊紝鍏嶈垂浣跨敤銆?/div>
+            <div class="card-tags">
+                <span class="card-tag free">鍏嶈垂</span>
+                <span class="card-tag">瀵硅瘽</span>
+                <span class="card-tag">鎼滅储</span>
+                <span class="card-tag">娴峰</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://gemini.google.com" target="_blank" rel="noopener" class="btn-open">鎵撳紑浣跨敤</a>
+        </div>
+    </div>
+
+    <!-- Copilot -->
+    <div class="model-card" data-categories="overseas,chat,coding" data-name="copilot 寰蒋 microsoft">
+        <div class="card-img-area">
+            <svg class="card-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="cp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0078d4"/><stop offset="100%" stop-color="#50e6ff"/></linearGradient></defs>
+                <circle cx="32" cy="32" r="28" fill="url(#cp)" opacity="0.15"/>
+                <path d="M20 16 L28 28 L20 40 L24 48 L40 48 L44 40 L36 28 L44 16 Z" fill="url(#cp)"/>
+            </svg>
+        </div>
+        <div class="card-body">
+            <div class="card-name">Copilot</div>
+            <div class="card-provider">寰蒋</div>
+            <div class="card-desc">寰蒋 AI 鍔╂墜锛孏PT-4 椹卞姩锛屾繁搴︽暣鍚?Office 鍜?Windows锛屽厤璐逛娇鐢ㄣ€?/div>
+            <div class="card-tags">
+                <span class="card-tag free">鍏嶈垂</span>
+                <span class="card-tag">瀵硅瘽</span>
+                <span class="card-tag">缂栫▼</span>
+                <span class="card-tag">娴峰</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://copilot.microsoft.com" target="_blank" rel="noopener" class="btn-open">鎵撳紑浣跨敤</a>
+        </div>
+    </div>
+
+    <!-- Perplexity -->
+    <div class="model-card" data-categories="overseas,search,chat" data-name="perplexity ai鎼滅储">
+        <div class="card-img-area">
+            <svg class="card-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="pp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1f1f1f"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs>
+                <circle cx="32" cy="32" r="28" fill="url(#pp)" opacity="0.15"/>
+                <rect x="16" y="16" width="32" height="32" rx="4" fill="url(#pp)"/>
+                <line x1="22" y1="28" x2="42" y2="28" stroke="#fff" stroke-width="2" opacity="0.8"/>
+                <line x1="22" y1="34" x2="38" y2="34" stroke="#fff" stroke-width="2" opacity="0.5"/>
+                <line x1="22" y1="40" x2="34" y2="40" stroke="#fff" stroke-width="2" opacity="0.3"/>
+            </svg>
+        </div>
+        <div class="card-body">
+            <div class="card-name">Perplexity</div>
+            <div class="card-provider">Perplexity AI</div>
+            <div class="card-desc">AI 鎼滅储寮曟搸鍏堥┍锛屽疄鏃惰仈缃戞绱㈠苟鎬荤粨锛岄檮甯︽潵婧愬紩鐢紝鍏嶈垂鐗堝彲鐢ㄣ€?/div>
+            <div class="card-tags">
+                <span class="card-tag free">鍏嶈垂鐗?/span>
+                <span class="card-tag">鎼滅储</span>
+                <span class="card-tag">瀵硅瘽</span>
+                <span class="card-tag">娴峰</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://www.perplexity.ai" target="_blank" rel="noopener" class="btn-open">鎵撳紑浣跨敤</a>
+        </div>
+    </div>
+
+    <!-- Poe -->
+    <div class="model-card" data-categories="overseas,chat" data-name="poe 澶氭ā鍨嬭仛鍚?>
+        <div class="card-img-area">
+            <svg class="card-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="po" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs>
+                <circle cx="32" cy="32" r="28" fill="url(#po)" opacity="0.15"/>
+                <circle cx="20" cy="25" r="9" fill="url(#po)" opacity="0.5"/>
+                <circle cx="38" cy="25" r="9" fill="url(#po)" opacity="0.7"/>
+                <circle cx="29" cy="42" r="9" fill="url(#po)"/>
+            </svg>
+        </div>
+        <div class="card-body">
+            <div class="card-name">Poe</div>
+            <div class="card-provider">Quora</div>
+            <div class="card-desc">澶氭ā鍨嬭仛鍚堝钩鍙帮紝涓€绔欏紡璁块棶 GPT銆丆laude銆丟emini 绛夛紝鍏嶈垂鐗堝彲鐢ㄣ€?/div>
+            <div class="card-tags">
+                <span class="card-tag free">鍏嶈垂鐗?/span>
+                <span class="card-tag">瀵硅瘽</span>
+                <span class="card-tag">鑱氬悎</span>
+                <span class="card-tag">娴峰</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="https://poe.com" target="_blank" rel="noopener" class="btn-open">鎵撳紑浣跨敤</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- 鏃犵粨鏋滃崰浣?-->
+<div class="no-results" id="noResults" style="display:none;">
+    <div class="icon">&#x1F50E;</div>
+    <p>鏈壘鍒板尮閰嶇殑妯″瀷锛岃瘯璇曞叾浠栧叧閿瘝</p>
+</div>
+
+<!-- ===== 椤佃剼 ===== -->
+<footer class="footer">
+    <p>AI Station &mdash; 涓€绔欏紡 AI 澶фā鍨嬪鑸?| 鏁版嵁鏉ユ簮锛氬悇妯″瀷瀹樻柟缃戠珯 | <a href="https://github.com/zgoyq/steam" target="_blank" rel="noopener">GitHub</a></p>
+    <p style="margin-top:6px;">鏈珯浠呬负瀵艰埅鑱氬悎锛屾ā鍨嬫湇鍔＄敱瀵瑰簲鎻愪緵鏂硅礋璐?/p>
+</footer>
+
+<script>
+(function() {
+    'use strict';
+
+    var grid = document.getElementById('modelsGrid');
+    var cards = grid.querySelectorAll('.model-card');
+    var noResults = document.getElementById('noResults');
+    var resultCount = document.getElementById('resultCount');
+    var searchInput = document.getElementById('searchInput');
+
+    var currentCat = 'all';
+    var currentQuery = '';
+
+    function filterCards() {
+        var visible = 0;
+        cards.forEach(function(card) {
+            var cats = card.getAttribute('data-categories') || '';
+            var name = card.getAttribute('data-name') || '';
+            var catsArr = cats.split(',').map(function(s) { return s.trim(); });
+
+            var matchCat = (currentCat === 'all') || (catsArr.indexOf(currentCat) !== -1);
+            var matchSearch = true;
+            if (currentQuery) {
+                matchSearch = name.toLowerCase().indexOf(currentQuery.toLowerCase()) !== -1;
+            }
+
+            if (matchCat && matchSearch) {
+                card.style.display = '';
+                visible++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        resultCount.textContent = '鍏?' + visible + ' 娆炬ā鍨?;
+        noResults.style.display = (visible === 0) ? '' : 'none';
+        if (visible === 0) {
+            grid.style.display = 'none';
+        } else {
+            grid.style.display = '';
+        }
+    }
+
+    // 鎼滅储
+    searchInput.addEventListener('input', function() {
+        currentQuery = searchInput.value.trim();
+        filterCards();
+    });
+
+    // 鍒嗙被鎸夐挳
+    document.querySelectorAll('.category-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.category-btn').forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            currentCat = btn.getAttribute('data-cat');
+            // 鍚屾椤堕儴瀵艰埅
+            document.querySelectorAll('.nav-link[data-filter]').forEach(function(nl) { nl.classList.remove('active'); });
+            var navFilter = currentCat === 'domestic' ? 'domestic' : (currentCat === 'overseas' ? 'overseas' : 'all');
+            var navMatch = document.querySelector('.nav-link[data-filter="' + navFilter + '"]');
+            if (navMatch) navMatch.classList.add('active');
+            filterCards();
+        });
+    });
+
+    // 椤堕儴瀵艰埅绛涢€?    document.querySelectorAll('.nav-link[data-filter]').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelectorAll('.nav-link[data-filter]').forEach(function(nl) { nl.classList.remove('active'); });
+            link.classList.add('active');
+            var filter = link.getAttribute('data-filter');
+            if (filter === 'all') {
+                currentCat = 'all';
+            } else if (filter === 'domestic') {
+                currentCat = 'domestic';
+            } else if (filter === 'overseas') {
+                currentCat = 'overseas';
+            }
+            document.querySelectorAll('.category-btn').forEach(function(b) { b.classList.remove('active'); });
+            var catMatch = document.querySelector('.category-btn[data-cat="' + currentCat + '"]');
+            if (catMatch) catMatch.classList.add('active');
+            filterCards();
+            // 鍏抽棴绉诲姩鑿滃崟
+            document.getElementById('mobileMenu').classList.remove('open');
+        });
+    });
+
+    // 绉诲姩绔彍鍗?    document.getElementById('hamburgerBtn').addEventListener('click', function() {
+        document.getElementById('mobileMenu').classList.toggle('open');
+    });
+
+    // 鍒濆鍖?    filterCards();
+})();
+</script>
+
+</body>
+</html>
